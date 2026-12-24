@@ -6,10 +6,10 @@ Linux 7.2.7-akw · English LVGL touchscreen UI · 1024 × 600 · 2.4/5 GHz Wi-Fi
 
 ## Build
 
-On Debian 12 or Ubuntu 24.04, clone this repository and run from its root:
+On Arch Linux, run from the repository root:
 
 ```sh
-sudo apt install bash coreutils tar gzip python3 openssl openssh-client fakeroot e2fsprogs
+sudo pacman -S --needed bash coreutils tar gzip python openssl openssh fakeroot e2fsprogs
 ./build
 ```
 
