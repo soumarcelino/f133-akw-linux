@@ -1,0 +1,4 @@
+#!/bin/sh
+while [ ! -c /dev/ttyGS0 ]; do sleep 2; done
+sleep 1
+exec /sbin/getty -L 115200 ttyGS0 vt100

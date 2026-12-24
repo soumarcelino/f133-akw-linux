@@ -1,0 +1,5 @@
+::sysinit:/etc/init.d/rcS
+::respawn:/etc/usb-login
+::shutdown:/bin/sync
+::shutdown:/bin/umount -a -r
+::respawn:/usr/bin/start-ui

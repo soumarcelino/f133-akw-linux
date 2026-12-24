@@ -1,0 +1,34 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs -o size=4m,mode=1777 tmpfs /tmp
+mount -t tmpfs -o size=1m tmpfs /run
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+hostname f133-akw
+echo 'F133 AKW | Linux | microSD'
+uname -a
+(
+if mount -t ext4 -o noatime /dev/mmcblk0p3 /data; then
+ /etc/network-start >/tmp/net.log 2>&1 &
+ n=1
+ while [ -e /data/boot-$n ]; do n=$((n+1)); done
+ mkdir /data/boot-$n
+ for delay in 0 15; do
+  sleep "$delay"
+  {
+   uname -a
+   cat /proc/cmdline /proc/cpuinfo /proc/meminfo /proc/bus/input/devices /proc/fb /proc/mounts
+   ls -l /sys/class/udc /sys/class/drm /dev/ttyGS0
+   cat /sys/class/udc/*/state /sys/class/drm/*/status
+   dmesg
+  } >/data/boot-$n/t$delay.txt 2>&1
+  sync
+ done
+ mount -o remount,ro /dev/mmcblk0p3 /data && echo 'Boot log saved'
+else
+ echo 'Log storage unavailable'
+fi
+echo 'USB console: ttyGS0 | login: root'
+) >/tmp/boot-log.txt 2>&1 &

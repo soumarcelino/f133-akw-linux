@@ -1,0 +1,7 @@
+/out/
+*.img
+*.ext4
+*.key
+*.pem
+.env
+__pycache__/

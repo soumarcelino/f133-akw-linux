@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+sha256sum -c SHA256SUMS
+mkdir -p out
+work=$(mktemp -d out/build.XXXXXXXX)
+trap 'rm -rf "$work"' EXIT
+mkdir "$work"/{root,data}
+tar -xpf packages/runtime.tar.gz -C "$work/root"
+tar -xpf packages/network.tar.gz -C "$work/data"
+cp -a system/. "$work/root/"
+ln -s /proc/mounts "$work/root/etc/mtab"
+ln -s /tmp/resolv.conf "$work/root/etc/resolv.conf"
+touch "$work/root/etc/fstab"
+mkdir -p "$work/root/root/.ssh"
+python3 scripts/setup.py "$work/root" "$@"
+fakeroot bash scripts/filesystems.sh "$work"
+python3 scripts/image.py "$work"
+mv "$work/akw.img" out/
+(cd out && sha256sum akw.img > akw.img.sha256)
+echo 'Ready: out/akw.img'
