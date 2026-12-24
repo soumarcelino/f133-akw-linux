@@ -2,7 +2,7 @@
 
 MicroSD Linux for **AKW-XFH-BX-AKW** head units with the Allwinner F133 (D1s).
 
-Linux 7.2.7-akw · English LVGL touchscreen UI · 1024 × 600 · 2.4/5 GHz Wi-Fi · SSH/SFTP · USB console
+Linux 7.2.7-akw · LVGL touchscreen UI · 1024 × 600 · 2.4/5 GHz Wi-Fi · SSH/SFTP · USB console
 
 ## Build
 
